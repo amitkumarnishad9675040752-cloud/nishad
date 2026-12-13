@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZX TOOL HUB — IMEI Intelligence</title>
+<meta name="theme-color" content="#06090f">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06090f;margin:0;padding:14px;font-family:'Inter',Segoe UI,system-ui,-apple-system,sans-serif}
+#zx{max-width:700px;margin:0 auto;background:#06090f;color:#e8eff9;border:1px solid #1a2740;border-radius:20px;overflow:hidden;font-size:14px;line-height:1.55}
+#zx *{color:inherit}
+.zx-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;background:#0a1120;border-bottom:1px solid #17243a}
+.zx-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.zx-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#38bdf8,#6366f1 60%,#a855f7);display:grid;place-items:center;font-weight:800;font-size:13px;color:#04101c;flex:0 0 auto;letter-spacing:-.5px}
+.zx-brand b{font-size:14px;letter-spacing:.4px;white-space:nowrap;display:block}
+.zx-brand span{display:block;font-size:9.5px;color:#5f7799;letter-spacing:1.1px;text-transform:uppercase}
+.zx-head-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:11px;padding:5px 10px;border-radius:999px;background:#0f1b2c;border:1px solid #1e2f49;color:#8fb2d8;white-space:nowrap}
+.chip b{color:#38bdf8}
+.zx-body{padding:17px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;background:#182740;color:#cfe0f5;transition:.16s;font-family:inherit}
+.btn:hover{background:#22344f}
+.btn.p{background:linear-gradient(135deg,#38bdf8,#5b7cf7);color:#04101c;font-weight:700}
+.btn.p:hover{filter:brightness(1.12)}
+.btn.g{background:#0f3320;color:#4ade80;border:1px solid #1b5333}
+.btn.g:hover{background:#15462b}
+.btn.r{background:#38141a;color:#f87171;border:1px solid #5a2029}
+.btn.r:hover{background:#481a20}
+.btn.sm{padding:6px 11px;font-size:11.5px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid #24344f;color:#9db8d6}
+.btn.ghost:hover{background:#101c2e}
+input,select{width:100%;padding:12px 13px;border-radius:11px;background:#0b1524;border:1px solid #1d2c44;color:#e8eff9;font-size:14px;font-family:inherit;outline:none;transition:.16s}
+input:focus,select:focus{border-color:#38bdf8;background:#0d1a2b;box-shadow:0 0 0 3px #38bdf818}
+label{display:block;font-size:11px;color:#7b93b5;margin-bottom:6px;letter-spacing:.5px;font-weight:700;text-transform:uppercase}
+.field{margin-bottom:12px}
+.hide{display:none!important}
+.hero{text-align:center;padding:18px 4px 8px}
+.hero h1{font-size:25px;line-height:1.28;margin-bottom:9px;letter-spacing:-.4px}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:12.5px;color:#7b93b5;max-width:440px;margin:0 auto 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.feat{background:#0a1320;border:1px solid #17243a;border-radius:12px;padding:13px;transition:.16s}
+.feat:hover{border-color:#23375a;background:#0c1826}
+.feat b{display:block;font-size:12.5px;margin-bottom:4px;color:#d3e2f4}
+.feat small{font-size:11px;color:#6b81a3;line-height:1.5;display:block}
+.card{background:#0a1320;border:1px solid #17243a;border-radius:14px;padding:16px;margin-bottom:12px}
+.card h3{font-size:13.5px;margin-bottom:4px;display:flex;align-items:center;gap:7px;letter-spacing:.2px}
+.card .sub{font-size:11px;color:#6b81a3;margin-bottom:12px}
+.badge{font-size:9.5px;padding:3px 8px;border-radius:6px;background:#0a2b34;color:#38bdf8;border:1px solid #144d59;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.badge.am{background:#2a1f05;color:#fbbf24;border-color:#57410c}
+.badge.rd{background:#38141a;color:#f87171;border-color:#5a2029}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#0a1320;border:1px solid #17243a;border-radius:11px;padding:11px 6px;text-align:center}
+.stat b{display:block;font-size:18px;color:#38bdf8;letter-spacing:-.5px}
+.stat small{font-size:9px;color:#6b81a3;letter-spacing:.7px;text-transform:uppercase}
+.row{display:flex;gap:8px;align-items:flex-end}
+.row>.field{flex:1;margin-bottom:0}
+.ucard{background:#0a1320;border:1px solid #17243a;border-radius:12px;padding:13px;margin-bottom:9px}
+.ucard .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap}
+.ucard .mail{font-size:12.5px;font-weight:600;word-break:break-all}
+.ucard .meta{font-size:10.5px;color:#6b81a3;margin-top:3px}
+.ucard .ctr{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.ucard input{width:76px;padding:6px 8px;font-size:11.5px;border-radius:7px}
+.zx-foot{padding:13px 15px;text-align:center;font-size:10.5px;color:#556a8b;border-top:1px solid #17243a;background:#0a1120;letter-spacing:.4px}
+.zx-foot b{color:#38bdf8;letter-spacing:1px}
+.toast{position:relative;margin-bottom:11px;padding:10px 13px;border-radius:10px;font-size:12px;display:none;border:1px solid}
+.toast.ok{display:block;background:#0b2a19;border-color:#1b5333;color:#4ade80}
+.toast.er{display:block;background:#38141a;border-color:#5a2029;color:#f87171}
+.toast.in{display:block;background:#0a2b34;border-color:#144d59;color:#38bdf8}
+.tabs{display:flex;gap:6px;margin-bottom:13px;border-bottom:1px solid #17243a;padding-bottom:10px;flex-wrap:wrap}
+.tabs button{background:transparent;border:0;padding:7px 12px;border-radius:8px;font-size:12px;cursor:pointer;color:#7b93b5;font-weight:600;font-family:inherit}
+.tabs button.on{background:#101c2e;color:#38bdf8}
+.empty{text-align:center;padding:24px;color:#556a8b;font-size:12px}
+.lock{text-align:center;padding:28px 14px}
+.lock .big{font-size:30px;margin-bottom:9px}
+.lock h3{margin-bottom:6px;font-size:14px}
+.lock p{font-size:12px;color:#7b93b5;max-width:340px;margin:0 auto 15px}
+.spin{width:14px;height:14px;border:2px solid #38bdf855;border-top-color:#38bdf8;border-radius:50%;display:inline-block;animation:sp .7s linear infinite;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.panel{position:relative;border-radius:18px;padding:16px;margin-bottom:12px;background:#080f1a;border:1px solid #1c3a54;overflow:hidden}
+.panel:before{content:'';position:absolute;inset:-40% -10% auto -10%;height:150%;background:radial-gradient(circle at 25% 0%,#38bdf826,transparent 62%),radial-gradient(circle at 85% 10%,#a855f71f,transparent 55%);pointer-events:none}
+.panel>*{position:relative}
+.p-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.p-tt{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;color:#7fb8d8}
+.p-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.25}}
+.p-live{font-size:9.5px;letter-spacing:1px;color:#4ade80;border:1px solid #1b5333;background:#0b2a19;padding:3px 8px;border-radius:6px;font-weight:800}
+.sbox{display:flex;align-items:center;gap:9px;background:#0a1a2a;border:1px solid #1f4a63;border-radius:14px;padding:5px 5px 5px 13px;transition:.2s}
+.sbox:focus-within{border-color:#38bdf8;box-shadow:0 0 0 4px #38bdf81c,0 0 24px #38bdf825}
+.sbox .ic{font-size:17px;opacity:.75}
+.sbox input{border:0;background:transparent;padding:11px 0;font-size:15.5px;letter-spacing:1.2px;font-family:ui-monospace,Consolas,monospace;box-shadow:none!important}
+.sbox input::placeholder{letter-spacing:.4px;color:#4a6079;font-family:inherit}
+.sbox button{flex:0 0 auto;width:44px;height:44px;border:0;border-radius:11px;background:linear-gradient(135deg,#38bdf8,#5b7cf7);color:#04101c;font-size:19px;cursor:pointer;transition:.16s;display:grid;place-items:center}
+.sbox button:hover{filter:brightness(1.15);transform:scale(1.04)}
+.sbox button:disabled{opacity:.5;transform:none}
+.stages{display:flex;align-items:center;gap:0;margin:0 0 13px}
+.stage{flex:1;text-align:center;font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:#3d5170;font-weight:800}
+.stage:before{content:'';display:block;width:100%;height:3px;background:#131f31;border-radius:2px;margin-bottom:5px;transition:.3s}
+.stage.act{color:#38bdf8}
+.stage.act:before{background:#38bdf8;box-shadow:0 0 10px #38bdf8aa}
+.stage.done{color:#4ade80}
+.stage.done:before{background:#4ade80}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.tile{background:#0a1320;border:1px solid #17243a;border-radius:12px;padding:11px 7px;text-align:center;transition:.16s}
+.tile:hover{border-color:#23375a}
+.tile .e{font-size:15px;display:block;margin-bottom:3px;opacity:.9}
+.tile b{display:block;font-size:15px;letter-spacing:-.3px}
+.tile small{font-size:8.5px;color:#5f7799;letter-spacing:.8px;text-transform:uppercase;font-weight:700}
+.tile.c b{color:#38bdf8}.tile.d b{color:#fbbf24}.tile.s b{color:#4ade80}.tile.k b{color:#a78bfa}
+.rwrap{margin-top:4px}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid #17243a;margin-bottom:12px}
+.rhead .t{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#6b81a3;font-weight:700}
+.kv{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed #131f30;font-size:12.5px;align-items:flex-start}
+.kv:last-child{border-bottom:0}
+.kv .k{color:#7b93b5;min-width:132px;flex:0 0 auto;font-size:11.5px}
+.kv .v{color:#dbe7f6;word-break:break-word;font-weight:500}
+.kv .v.na{color:#4d6079;font-weight:400;font-style:italic}
+.rec{background:#0c1626;border:1px solid #16233a;border-left:3px solid #38bdf8;border-radius:10px;padding:11px 13px;margin-bottom:9px}
+.rec.fam{border-left-color:#a78bfa}
+.rec .n{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#5f7799;font-weight:800;margin-bottom:7px}
+.sec{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8fb2d8;font-weight:800;margin:16px 0 9px;padding-bottom:6px;border-bottom:1px solid #17243a}
+.idbar{background:linear-gradient(135deg,#0b1f2e,#101a2e);border:1px solid #1b3348;border-radius:12px;padding:13px}
+.idbar .l{font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;color:#5f7799;font-weight:800}
+.idbar .v{font-size:16px;font-weight:700;color:#38bdf8;letter-spacing:1px;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.idbar .v.g{color:#4ade80}
+.sig{text-align:center;font-size:10.5px;color:#4d6079;letter-spacing:1px;margin-top:16px;padding-top:11px;border-top:1px dashed #17243a}
+.sig b{color:#38bdf8}
+.err{background:#2a1116;border:1px solid #5a2029;border-radius:10px;padding:12px;font-size:12px;color:#fca5a5;word-break:break-all}
+.err a{color:#f87171}
+.hrow{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #131f30;font-size:11.5px}
+@media(max-width:520px){.stats,.tiles{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:21px}.kv{flex-direction:column;gap:2px}.kv .k{min-width:0}}
+</style>
+</head>
+<body>
+
+<div id="zx">
+  <div class="zx-head">
+    <div class="zx-brand">
+      <div class="zx-logo">ZX</div>
+      <div><b>ZX TOOL HUB</b><span>IMEI Intelligence</span></div>
+    </div>
+    <div class="zx-head-r" id="headR"></div>
+  </div>
+
+  <div class="zx-body">
+    <div class="toast" id="toast"></div>
+
+    <div id="v-home">
+      <div class="hero">
+        <h1>One IMEI. <em>Everything</em> in one search.</h1>
+        <p>Enter an IMEI once — the chain runs automatically: registered number, full number info, and if an Aadhaar number shows up, the complete family record too.</p>
+        <div class="row" style="justify-content:center;gap:9px;flex-wrap:wrap">
+          <button type="button" class="btn p" data-act="go" data-arg="signup">Create account</button>
+          <button type="button" class="btn ghost" data-act="go" data-arg="login">Log in</button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="feat"><b>IMEI → Number</b><small>Drop a 15-digit IMEI, get the registered number.</small></div>
+        <div class="feat"><b>Auto number info</b><small>Name, father, address, alternate numbers — fetched by itself.</small></div>
+        <div class="feat"><b>Auto Aadhaar family</b><small>Any Aadhaar found in the record pulls the whole family.</small></div>
+        <div class="feat"><b>Credit access</b><small>Admin grants credits and days. Access follows automatically.</small></div>
+      </div>
+    </div>
+
+    <div id="v-login" class="hide">
+      <div class="card">
+        <h3>User login</h3>
+        <div class="sub">Use your registered email and password</div>
+        <div class="field"><label>Email</label><input id="lg-mail" type="email" placeholder="you@gmail.com" autocomplete="off"></div>
+        <div class="field"><label>Password</label><input id="lg-pass" type="password" placeholder="••••••••"></div>
+        <button type="button" class="btn p" style="width:100%" data-act="login">Log in</button>
+        <div style="text-align:center;margin-top:11px;font-size:11.5px;color:#7b93b5">New here? <a href="#" style="color:#38bdf8;text-decoration:none" data-act="go" data-arg="signup">Create an account</a></div>
+      </div>
+    </div>
+
+    <div id="v-signup" class="hide">
+      <div class="card">
+        <h3>Create account</h3>
+        <div class="sub">After signup the admin approves you and assigns credits</div>
+        <div class="field"><label>Email</label><input id="su-mail" type="email" placeholder="you@gmail.com" autocomplete="off"></div>
+        <div class="field"><label>Password (min 6 chars)</label><input id="su-pass" type="password" placeholder="••••••••"></div>
+        <div class="field"><label>Confirm password</label><input id="su-pass2" type="password" placeholder="••••••••"></div>
+        <button type="button" class="btn p" style="width:100%" data-act="signup">Create account</button>
+        <div style="text-align:center;margin-top:11px;font-size:11.5px;color:#7b93b5">Already registered? <a href="#" style="color:#38bdf8;text-decoration:none" data-act="go" data-arg="login">Log in</a></div>
+      </div>
+    </div>
+
+    <div id="v-user" class="hide"></div>
+
+    <div id="v-admlogin" class="hide">
+      <div class="card">
+        <h3>Admin login <span class="badge am">Owner</span></h3>
+        <div class="sub">Restricted area</div>
+        <div class="field"><label>Admin email</label><input id="ad-mail" type="email" placeholder="admin@gmail.com" autocomplete="off"></div>
+        <div class="field"><label>Admin password</label><input id="ad-pass" type="password" placeholder="••••••••"></div>
+        <button type="button" class="btn p" style="width:100%" data-act="adminLogin">Open admin panel</button>
+      </div>
+    </div>
+
+    <div id="v-admin" class="hide"></div>
+  </div>
+
+  <div class="zx-foot">Powered by <b>ZX AMIT DEVELOPER</b> • v4.0</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const ADMIN_EMAIL='akffking956908@gmail.com';
+const ADMIN_PASS='AMIT956908NISHAD';
+const K={u:'zx4_users',s:'zx4_sess',a:'zx4_adm',l:'zx4_logs',p:'zx4_apass',c:'zx4_cost'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const ss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const users=()=>ls(K.u,[]);
+const saveUsers=u=>ss(K.u,u);
+const logs=()=>ls(K.l,[]);
+const addLog=o=>{const l=logs();l.unshift(Object.assign({t:Date.now()},o));ss(K.l,l.slice(0,400))};
+const cost=()=>{const c=ls(K.c,null);return typeof c==='number'?c:1};
+const apass=()=>ls(K.p,null)||ADMIN_PASS;
+
+function toast(m,type){const t=$('toast');if(!t)return;t.className='toast '+(type||'in');t.textContent=m;clearTimeout(t._x);t._x=setTimeout(()=>{t.className='toast'},4500)}
+const VIEWS=['home','login','signup','user','admlogin','admin'];
+function go(v){VIEWS.forEach(x=>{const e=$('v-'+x);if(e)e.classList.add('hide')});const t=$('v-'+v);if(t)t.classList.remove('hide');renderHead();window.scrollTo({top:0,behavior:'smooth'})}
+function me(){const id=ls(K.s,null);if(!id)return null;return users().find(u=>u.id===id)||null}
+function isAdmin(){return ls(K.a,false)===true}
+
+function renderHead(){
+  const h=$('headR');if(!h)return;h.innerHTML='';
+  if(isAdmin()){h.innerHTML='<span class="chip">👑 ADMIN</span><button type="button" class="btn sm r" data-act="adminOut">Log out</button>';return}
+  const u=me();
+  if(u){h.innerHTML='<span class="chip">💎 <b>'+u.credits+'</b> credits</span><button type="button" class="btn sm ghost" data-act="userOut">Log out</button>';return}
+  h.innerHTML='<button type="button" class="btn sm ghost" data-act="go" data-arg="admlogin">🔐 Admin</button>';
+}
+
+function userSignup(){
+  const m=$('su-mail').value.trim().toLowerCase(),p=$('su-pass').value,p2=$('su-pass2').value;
+  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(m))return toast('Enter a valid email','er');
+  if(p.length<6)return toast('Password needs at least 6 characters','er');
+  if(p!==p2)return toast('Passwords do not match','er');
+  const u=users();
+  if(u.some(x=>x.email===m))return toast('This email is already registered','er');
+  const nu={id:'u'+Date.now()+Math.floor(Math.random()*900),email:m,pass:p,credits:0,days:0,expiry:0,status:'pending',created:Date.now(),hits:0};
+  u.push(nu);saveUsers(u);ss(K.s,nu.id);addLog({type:'signup',email:m});
+  toast('Account created — waiting for admin approval');renderUser();go('user');
+}
+function userLogin(){
+  const m=$('lg-mail').value.trim().toLowerCase(),p=$('lg-pass').value;
+  const u=users().find(x=>x.email===m);
+  if(!u)return toast('Email not registered','er');
+  if(u.pass!==p)return toast('Wrong password','er');
+  if(u.status==='blocked')return toast('Account blocked — contact admin','er');
+  ss(K.s,u.id);addLog({type:'login',email:m});$('lg-pass').value='';renderUser();go('user');toast('Welcome back');
+}
+function userOut(){localStorage.removeItem(K.s);go('home');toast('Logged out')}
+function adminLogin(){
+  const m=$('ad-mail').value.trim().toLowerCase(),p=$('ad-pass').value;
+  if(m!==ADMIN_EMAIL)return toast('Wrong admin email','er');
+  if(p!==apass())return toast('Wrong admin password','er');
+  ss(K.a,true);$('ad-pass').value='';adTab='search';renderAdmin();go('admin');toast('Admin panel unlocked 👑','ok');
+}
+function adminOut(){localStorage.removeItem(K.a);go('home');toast('Admin logged out')}
+
+function accessOk(u){
+  if(!u)return{ok:false,msg:'Log in first'};
+  if(u.status==='blocked')return{ok:false,msg:'Account blocked'};
+  if(u.status==='pending')return{ok:false,msg:'Awaiting approval'};
+  if(!u.expiry||u.expiry<Date.now())return{ok:false,msg:'Plan expired'};
+  if(u.credits<=0)return{ok:false,msg:'Out of credits'};
+  return{ok:true};
+}
+function daysLeft(u){if(!u.expiry)return 0;const d=Math.ceil((u.expiry-Date.now())/864e5);return d>0?d:0}
+
+function consoleHTML(){
+  return `<div class="panel">
+    <div class="p-top"><div class="p-tt"><span class="p-dot"></span> ZX ENGINE</div><span class="p-live">● LIVE</span></div>
+    <div class="stages" id="stages">
+      <div class="stage" data-s="1">IMEI</div><div class="stage" data-s="2">Number</div>
+      <div class="stage" data-s="3">Info</div><div class="stage" data-s="4">Family</div>
+    </div>
+    <div class="sbox">
+      <span class="ic">📱</span>
+      <input id="in-imei" inputmode="numeric" maxlength="17" placeholder="IMEI — 15 digits">
+      <button type="button" id="goBtn" data-act="run" title="Search">⚡</button>
+    </div>
+  </div>`;
+}
+
+window.renderUser=function(){
+  const u=me();if(!u){go('login');return}
+  const a=accessOk(u),box=$('v-user');
+  if(!a.ok){
+    box.innerHTML=`<div class="card" style="display:flex;justify-content:space-between;g
